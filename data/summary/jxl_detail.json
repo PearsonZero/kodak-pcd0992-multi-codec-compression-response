@@ -1,0 +1,584 @@
+{
+  "q60": [
+    {
+      "image": "kodim01",
+      "bpp": 0.4142,
+      "file_size_bytes": 226279,
+      "original_bpp": 14.9842,
+      "bpp_reduction_vs_original": 97.24,
+      "avg_abs_r": 0.889407
+    },
+    {
+      "image": "kodim02",
+      "bpp": 0.3381,
+      "file_size_bytes": 184668,
+      "original_bpp": 12.5731,
+      "bpp_reduction_vs_original": 97.31,
+      "avg_abs_r": 0.613059
+    },
+    {
+      "image": "kodim03",
+      "bpp": 0.1891,
+      "file_size_bytes": 103269,
+      "original_bpp": 10.2313,
+      "bpp_reduction_vs_original": 98.15,
+      "avg_abs_r": 0.542738
+    },
+    {
+      "image": "kodim04",
+      "bpp": 0.258,
+      "file_size_bytes": 140955,
+      "original_bpp": 12.9686,
+      "bpp_reduction_vs_original": 98.01,
+      "avg_abs_r": 0.719578
+    },
+    {
+      "image": "kodim05",
+      "bpp": 0.4728,
+      "file_size_bytes": 258248,
+      "original_bpp": 15.9833,
+      "bpp_reduction_vs_original": 97.04,
+      "avg_abs_r": 0.887782
+    },
+    {
+      "image": "kodim06",
+      "bpp": 0.344,
+      "file_size_bytes": 187899,
+      "original_bpp": 12.5928,
+      "bpp_reduction_vs_original": 97.27,
+      "avg_abs_r": 0.974796
+    },
+    {
+      "image": "kodim07",
+      "bpp": 0.2258,
+      "file_size_bytes": 123351,
+      "original_bpp": 11.5219,
+      "bpp_reduction_vs_original": 98.04,
+      "avg_abs_r": 0.828191
+    },
+    {
+      "image": "kodim08",
+      "bpp": 0.4557,
+      "file_size_bytes": 248933,
+      "original_bpp": 16.0415,
+      "bpp_reduction_vs_original": 97.16,
+      "avg_abs_r": 0.9467
+    },
+    {
+      "image": "kodim09",
+      "bpp": 0.1971,
+      "file_size_bytes": 107673,
+      "original_bpp": 11.8591,
+      "bpp_reduction_vs_original": 98.34,
+      "avg_abs_r": 0.854396
+    },
+    {
+      "image": "kodim10",
+      "bpp": 0.2247,
+      "file_size_bytes": 122746,
+      "original_bpp": 12.074,
+      "bpp_reduction_vs_original": 98.14,
+      "avg_abs_r": 0.940221
+    },
+    {
+      "image": "kodim11",
+      "bpp": 0.297,
+      "file_size_bytes": 162237,
+      "original_bpp": 12.6347,
+      "bpp_reduction_vs_original": 97.65,
+      "avg_abs_r": 0.856851
+    },
+    {
+      "image": "kodim12",
+      "bpp": 0.1965,
+      "file_size_bytes": 107356,
+      "original_bpp": 10.8037,
+      "bpp_reduction_vs_original": 98.18,
+      "avg_abs_r": 0.915062
+    },
+    {
+      "image": "kodim13",
+      "bpp": 0.5159,
+      "file_size_bytes": 281823,
+      "original_bpp": 16.7381,
+      "bpp_reduction_vs_original": 96.92,
+      "avg_abs_r": 0.966163
+    },
+    {
+      "image": "kodim14",
+      "bpp": 0.3652,
+      "file_size_bytes": 199465,
+      "original_bpp": 14.0829,
+      "bpp_reduction_vs_original": 97.41,
+      "avg_abs_r": 0.656004
+    },
+    {
+      "image": "kodim15",
+      "bpp": 0.2309,
+      "file_size_bytes": 126104,
+      "original_bpp": 12.463,
+      "bpp_reduction_vs_original": 98.15,
+      "avg_abs_r": 0.896395
+    },
+    {
+      "image": "kodim16",
+      "bpp": 0.2406,
+      "file_size_bytes": 131406,
+      "original_bpp": 10.8693,
+      "bpp_reduction_vs_original": 97.79,
+      "avg_abs_r": 0.930874
+    },
+    {
+      "image": "kodim17",
+      "bpp": 0.2318,
+      "file_size_bytes": 126603,
+      "original_bpp": 12.2493,
+      "bpp_reduction_vs_original": 98.11,
+      "avg_abs_r": 0.967509
+    },
+    {
+      "image": "kodim18",
+      "bpp": 0.3786,
+      "file_size_bytes": 206788,
+      "original_bpp": 15.8884,
+      "bpp_reduction_vs_original": 97.62,
+      "avg_abs_r": 0.841798
+    },
+    {
+      "image": "kodim19",
+      "bpp": 0.2846,
+      "file_size_bytes": 155456,
+      "original_bpp": 13.6612,
+      "bpp_reduction_vs_original": 97.92,
+      "avg_abs_r": 0.913166
+    },
+    {
+      "image": "kodim20",
+      "bpp": 0.1915,
+      "file_size_bytes": 104617,
+      "original_bpp": 10.0192,
+      "bpp_reduction_vs_original": 98.09,
+      "avg_abs_r": 0.977839
+    },
+    {
+      "image": "kodim21",
+      "bpp": 0.2858,
+      "file_size_bytes": 156097,
+      "original_bpp": 12.9608,
+      "bpp_reduction_vs_original": 97.79,
+      "avg_abs_r": 0.832405
+    },
+    {
+      "image": "kodim22",
+      "bpp": 0.3055,
+      "file_size_bytes": 166865,
+      "original_bpp": 14.2816,
+      "bpp_reduction_vs_original": 97.86,
+      "avg_abs_r": 0.851141
+    },
+    {
+      "image": "kodim23",
+      "bpp": 0.1708,
+      "file_size_bytes": 93277,
+      "original_bpp": 11.3443,
+      "bpp_reduction_vs_original": 98.49,
+      "avg_abs_r": 0.572876
+    },
+    {
+      "image": "kodim24",
+      "bpp": 0.3543,
+      "file_size_bytes": 193555,
+      "original_bpp": 14.3717,
+      "bpp_reduction_vs_original": 97.53,
+      "avg_abs_r": 0.957513
+    }
+  ],
+  "q75": [
+    {
+      "image": "kodim01",
+      "bpp": 0.5386,
+      "file_size_bytes": 294207,
+      "original_bpp": 14.9842,
+      "bpp_reduction_vs_original": 96.41,
+      "avg_abs_r": 0.890131
+    },
+    {
+      "image": "kodim02",
+      "bpp": 0.4824,
+      "file_size_bytes": 263508,
+      "original_bpp": 12.5731,
+      "bpp_reduction_vs_original": 96.16,
+      "avg_abs_r": 0.595752
+    },
+    {
+      "image": "kodim03",
+      "bpp": 0.2526,
+      "file_size_bytes": 137958,
+      "original_bpp": 10.2313,
+      "bpp_reduction_vs_original": 97.53,
+      "avg_abs_r": 0.544643
+    },
+    {
+      "image": "kodim04",
+      "bpp": 0.3447,
+      "file_size_bytes": 188310,
+      "original_bpp": 12.9686,
+      "bpp_reduction_vs_original": 97.34,
+      "avg_abs_r": 0.720028
+    },
+    {
+      "image": "kodim05",
+      "bpp": 0.6085,
+      "file_size_bytes": 332389,
+      "original_bpp": 15.9833,
+      "bpp_reduction_vs_original": 96.19,
+      "avg_abs_r": 0.888115
+    },
+    {
+      "image": "kodim06",
+      "bpp": 0.4526,
+      "file_size_bytes": 247240,
+      "original_bpp": 12.5928,
+      "bpp_reduction_vs_original": 96.41,
+      "avg_abs_r": 0.975136
+    },
+    {
+      "image": "kodim07",
+      "bpp": 0.297,
+      "file_size_bytes": 162228,
+      "original_bpp": 11.5219,
+      "bpp_reduction_vs_original": 97.42,
+      "avg_abs_r": 0.828997
+    },
+    {
+      "image": "kodim08",
+      "bpp": 0.595,
+      "file_size_bytes": 325033,
+      "original_bpp": 16.0415,
+      "bpp_reduction_vs_original": 96.29,
+      "avg_abs_r": 0.946668
+    },
+    {
+      "image": "kodim09",
+      "bpp": 0.2717,
+      "file_size_bytes": 148437,
+      "original_bpp": 11.8591,
+      "bpp_reduction_vs_original": 97.71,
+      "avg_abs_r": 0.855075
+    },
+    {
+      "image": "kodim10",
+      "bpp": 0.3088,
+      "file_size_bytes": 168655,
+      "original_bpp": 12.074,
+      "bpp_reduction_vs_original": 97.44,
+      "avg_abs_r": 0.940187
+    },
+    {
+      "image": "kodim11",
+      "bpp": 0.3954,
+      "file_size_bytes": 215958,
+      "original_bpp": 12.6347,
+      "bpp_reduction_vs_original": 96.87,
+      "avg_abs_r": 0.856917
+    },
+    {
+      "image": "kodim12",
+      "bpp": 0.2668,
+      "file_size_bytes": 145739,
+      "original_bpp": 10.8037,
+      "bpp_reduction_vs_original": 97.53,
+      "avg_abs_r": 0.91522
+    },
+    {
+      "image": "kodim13",
+      "bpp": 0.6701,
+      "file_size_bytes": 366023,
+      "original_bpp": 16.7381,
+      "bpp_reduction_vs_original": 96.0,
+      "avg_abs_r": 0.966168
+    },
+    {
+      "image": "kodim14",
+      "bpp": 0.4781,
+      "file_size_bytes": 261181,
+      "original_bpp": 14.0829,
+      "bpp_reduction_vs_original": 96.61,
+      "avg_abs_r": 0.655397
+    },
+    {
+      "image": "kodim15",
+      "bpp": 0.3072,
+      "file_size_bytes": 167794,
+      "original_bpp": 12.463,
+      "bpp_reduction_vs_original": 97.54,
+      "avg_abs_r": 0.896802
+    },
+    {
+      "image": "kodim16",
+      "bpp": 0.3229,
+      "file_size_bytes": 176394,
+      "original_bpp": 10.8693,
+      "bpp_reduction_vs_original": 97.03,
+      "avg_abs_r": 0.931365
+    },
+    {
+      "image": "kodim17",
+      "bpp": 0.3111,
+      "file_size_bytes": 169956,
+      "original_bpp": 12.2493,
+      "bpp_reduction_vs_original": 97.46,
+      "avg_abs_r": 0.967529
+    },
+    {
+      "image": "kodim18",
+      "bpp": 0.5037,
+      "file_size_bytes": 275117,
+      "original_bpp": 15.8884,
+      "bpp_reduction_vs_original": 96.83,
+      "avg_abs_r": 0.842521
+    },
+    {
+      "image": "kodim19",
+      "bpp": 0.3794,
+      "file_size_bytes": 207267,
+      "original_bpp": 13.6612,
+      "bpp_reduction_vs_original": 97.22,
+      "avg_abs_r": 0.912992
+    },
+    {
+      "image": "kodim20",
+      "bpp": 0.255,
+      "file_size_bytes": 139285,
+      "original_bpp": 10.0192,
+      "bpp_reduction_vs_original": 97.45,
+      "avg_abs_r": 0.977802
+    },
+    {
+      "image": "kodim21",
+      "bpp": 0.3832,
+      "file_size_bytes": 209328,
+      "original_bpp": 12.9608,
+      "bpp_reduction_vs_original": 97.04,
+      "avg_abs_r": 0.833522
+    },
+    {
+      "image": "kodim22",
+      "bpp": 0.4094,
+      "file_size_bytes": 223609,
+      "original_bpp": 14.2816,
+      "bpp_reduction_vs_original": 97.13,
+      "avg_abs_r": 0.851389
+    },
+    {
+      "image": "kodim23",
+      "bpp": 0.2297,
+      "file_size_bytes": 125495,
+      "original_bpp": 11.3443,
+      "bpp_reduction_vs_original": 97.98,
+      "avg_abs_r": 0.57227
+    },
+    {
+      "image": "kodim24",
+      "bpp": 0.464,
+      "file_size_bytes": 253445,
+      "original_bpp": 14.3717,
+      "bpp_reduction_vs_original": 96.77,
+      "avg_abs_r": 0.957181
+    }
+  ],
+  "q90": [
+    {
+      "image": "kodim01",
+      "bpp": 0.9019,
+      "file_size_bytes": 492632,
+      "original_bpp": 14.9842,
+      "bpp_reduction_vs_original": 93.98,
+      "avg_abs_r": 0.890448
+    },
+    {
+      "image": "kodim02",
+      "bpp": 0.8579,
+      "file_size_bytes": 468609,
+      "original_bpp": 12.5731,
+      "bpp_reduction_vs_original": 93.18,
+      "avg_abs_r": 0.609974
+    },
+    {
+      "image": "kodim03",
+      "bpp": 0.4694,
+      "file_size_bytes": 256396,
+      "original_bpp": 10.2313,
+      "bpp_reduction_vs_original": 95.41,
+      "avg_abs_r": 0.544396
+    },
+    {
+      "image": "kodim04",
+      "bpp": 0.6312,
+      "file_size_bytes": 344793,
+      "original_bpp": 12.9686,
+      "bpp_reduction_vs_original": 95.13,
+      "avg_abs_r": 0.720289
+    },
+    {
+      "image": "kodim05",
+      "bpp": 1.0151,
+      "file_size_bytes": 554479,
+      "original_bpp": 15.9833,
+      "bpp_reduction_vs_original": 93.65,
+      "avg_abs_r": 0.888123
+    },
+    {
+      "image": "kodim06",
+      "bpp": 0.7703,
+      "file_size_bytes": 420742,
+      "original_bpp": 12.5928,
+      "bpp_reduction_vs_original": 93.88,
+      "avg_abs_r": 0.975352
+    },
+    {
+      "image": "kodim07",
+      "bpp": 0.5396,
+      "file_size_bytes": 294769,
+      "original_bpp": 11.5219,
+      "bpp_reduction_vs_original": 95.32,
+      "avg_abs_r": 0.829606
+    },
+    {
+      "image": "kodim08",
+      "bpp": 1.0019,
+      "file_size_bytes": 547286,
+      "original_bpp": 16.0415,
+      "bpp_reduction_vs_original": 93.75,
+      "avg_abs_r": 0.946584
+    },
+    {
+      "image": "kodim09",
+      "bpp": 0.528,
+      "file_size_bytes": 288395,
+      "original_bpp": 11.8591,
+      "bpp_reduction_vs_original": 95.55,
+      "avg_abs_r": 0.854969
+    },
+    {
+      "image": "kodim10",
+      "bpp": 0.5806,
+      "file_size_bytes": 317170,
+      "original_bpp": 12.074,
+      "bpp_reduction_vs_original": 95.19,
+      "avg_abs_r": 0.940246
+    },
+    {
+      "image": "kodim11",
+      "bpp": 0.6963,
+      "file_size_bytes": 380349,
+      "original_bpp": 12.6347,
+      "bpp_reduction_vs_original": 94.49,
+      "avg_abs_r": 0.856992
+    },
+    {
+      "image": "kodim12",
+      "bpp": 0.498,
+      "file_size_bytes": 272003,
+      "original_bpp": 10.8037,
+      "bpp_reduction_vs_original": 95.39,
+      "avg_abs_r": 0.915321
+    },
+    {
+      "image": "kodim13",
+      "bpp": 1.1176,
+      "file_size_bytes": 610451,
+      "original_bpp": 16.7381,
+      "bpp_reduction_vs_original": 93.32,
+      "avg_abs_r": 0.965982
+    },
+    {
+      "image": "kodim14",
+      "bpp": 0.8143,
+      "file_size_bytes": 444811,
+      "original_bpp": 14.0829,
+      "bpp_reduction_vs_original": 94.22,
+      "avg_abs_r": 0.656385
+    },
+    {
+      "image": "kodim15",
+      "bpp": 0.5625,
+      "file_size_bytes": 307243,
+      "original_bpp": 12.463,
+      "bpp_reduction_vs_original": 95.49,
+      "avg_abs_r": 0.897102
+    },
+    {
+      "image": "kodim16",
+      "bpp": 0.576,
+      "file_size_bytes": 314611,
+      "original_bpp": 10.8693,
+      "bpp_reduction_vs_original": 94.7,
+      "avg_abs_r": 0.931161
+    },
+    {
+      "image": "kodim17",
+      "bpp": 0.5718,
+      "file_size_bytes": 312335,
+      "original_bpp": 12.2493,
+      "bpp_reduction_vs_original": 95.33,
+      "avg_abs_r": 0.967544
+    },
+    {
+      "image": "kodim18",
+      "bpp": 0.8888,
+      "file_size_bytes": 485478,
+      "original_bpp": 15.8884,
+      "bpp_reduction_vs_original": 94.41,
+      "avg_abs_r": 0.842991
+    },
+    {
+      "image": "kodim19",
+      "bpp": 0.6836,
+      "file_size_bytes": 373420,
+      "original_bpp": 13.6612,
+      "bpp_reduction_vs_original": 95.0,
+      "avg_abs_r": 0.913047
+    },
+    {
+      "image": "kodim20",
+      "bpp": 0.4672,
+      "file_size_bytes": 255221,
+      "original_bpp": 10.0192,
+      "bpp_reduction_vs_original": 95.34,
+      "avg_abs_r": 0.977723
+    },
+    {
+      "image": "kodim21",
+      "bpp": 0.6939,
+      "file_size_bytes": 379009,
+      "original_bpp": 12.9608,
+      "bpp_reduction_vs_original": 94.65,
+      "avg_abs_r": 0.832764
+    },
+    {
+      "image": "kodim22",
+      "bpp": 0.7409,
+      "file_size_bytes": 404721,
+      "original_bpp": 14.2816,
+      "bpp_reduction_vs_original": 94.81,
+      "avg_abs_r": 0.851064
+    },
+    {
+      "image": "kodim23",
+      "bpp": 0.4567,
+      "file_size_bytes": 249465,
+      "original_bpp": 11.3443,
+      "bpp_reduction_vs_original": 95.97,
+      "avg_abs_r": 0.572423
+    },
+    {
+      "image": "kodim24",
+      "bpp": 0.7981,
+      "file_size_bytes": 435938,
+      "original_bpp": 14.3717,
+      "bpp_reduction_vs_original": 94.45,
+      "avg_abs_r": 0.95678
+    }
+  ]
+}

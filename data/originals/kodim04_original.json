@@ -1,0 +1,48 @@
+{
+  "source_file": "kodim04.png",
+  "format": "PNG",
+  "resolution": "512x768",
+  "pixels": 393216,
+  "file_size_bytes": 637432,
+  "bpp": 12.9686,
+  "correlations": {
+    "R_G": 0.600446,
+    "R_B": 0.684965,
+    "G_B": 0.956832,
+    "avg_abs_r": 0.747414
+  },
+  "channel_stats": [
+    {
+      "channel": "R",
+      "mean": 131.8947,
+      "std": 34.388,
+      "min": 0,
+      "max": 255
+    },
+    {
+      "channel": "G",
+      "mean": 84.1262,
+      "std": 43.7589,
+      "min": 0,
+      "max": 255
+    },
+    {
+      "channel": "B",
+      "mean": 78.3804,
+      "std": 45.3034,
+      "min": 0,
+      "max": 255
+    }
+  ],
+  "PC1_pct": 86.8703,
+  "PC2_pct": 11.7336,
+  "PC3_pct": 1.3961,
+  "eigenvalues": [
+    4473.6423,
+    604.2539,
+    71.8979
+  ],
+  "condition_number": 62.2222,
+  "spatial_autocorrelation_avg": 0.965768,
+  "sha256": "e3b946107c5d3441c022f678d0c3caf1e224d81b1604ba840a4f88e562de61aa"
+}

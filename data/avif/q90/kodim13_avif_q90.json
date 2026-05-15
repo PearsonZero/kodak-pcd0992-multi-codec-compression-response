@@ -1,0 +1,52 @@
+{
+  "source_file": "kodim13_spdr_avif_q90.avif",
+  "format": "AVIF",
+  "resolution": "2560x1707",
+  "pixels": 4369920,
+  "file_size_bytes": 662932,
+  "bpp": 1.2136,
+  "correlations": {
+    "R_G": 0.97852,
+    "R_B": 0.950471,
+    "G_B": 0.968687,
+    "avg_abs_r": 0.965892
+  },
+  "channel_stats": [
+    {
+      "channel": "R",
+      "mean": 112.5225,
+      "std": 50.7726,
+      "min": 0,
+      "max": 255
+    },
+    {
+      "channel": "G",
+      "mean": 110.4127,
+      "std": 52.0068,
+      "min": 0,
+      "max": 255
+    },
+    {
+      "channel": "B",
+      "mean": 84.3412,
+      "std": 53.3042,
+      "min": 0,
+      "max": 255
+    }
+  ],
+  "PC1_pct": 97.7189,
+  "PC2_pct": 1.6998,
+  "PC3_pct": 0.5813,
+  "eigenvalues": [
+    7938.5868,
+    138.0909,
+    47.2243
+  ],
+  "condition_number": 168.1038,
+  "spatial_autocorrelation_avg": 0.991495,
+  "sha256": "d3a807873d3f9f62931070322aa51ac9bdac9f3d8c8c5a15f0a8211d3dc0ead0",
+  "spdr_source_bpp": 6.0396,
+  "spdr_source_file": "KODIM13_SPDR.jpg",
+  "original_bpp": 16.7381,
+  "bpp_reduction_vs_original": 92.75
+}
