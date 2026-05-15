@@ -2,7 +2,7 @@
 
 **Upstream RGB covariance reshaping produces consistent BPP reduction across four independent codec architectures — 46–68% across JPEG, JPEG XL, AVIF, and WebP — without modification to any encoder.**
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXXX.svg)](https://doi.org/10.5281/zenodo.XXXXXXX)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.20210244.svg)](https://doi.org/10.5281/zenodo.20210244)
 
 ---
 
