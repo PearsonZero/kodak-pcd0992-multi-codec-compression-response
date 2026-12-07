@@ -41,12 +41,12 @@ The 144 pairs come from 24 images measured in six related conditions. They are n
 
 - **Most of the historical per-pixel reduction also appears with a plain upscale.** This supports the earlier finding that the resolution difference is a major confound in the historical comparison (see `CORRECTIONS.md`).
 - **The sources have different encoding histories.** The SPDR source is a JPEG that had already been encoded once. The bicubic and Lanczos inputs come from the lossless PNG, so the comparison is not perfectly matched.
-- **No fidelity was matched or measured.** Nominal quality settings are not a common perceptual scale, and lower BPP does not imply equal or better image quality.
+- **No matched-fidelity or rate–distortion comparison.** Nominal quality settings are not a common perceptual scale, and lower BPP does not imply equal or better image quality.
 - **JPEG XL and AVIF were not included,** because their encoders were not available in that environment.
 - **The upscale method matters.** Bicubic and Lanczos give different results.
 - **This is one exploratory run.** Absolute BPP can shift slightly with other library versions.
 
-The script also prints two lines comparing SPDR with the bicubic upscale (PSNR and the change in mean absolute correlation). They are archived unedited in `01_console.txt` as part of the run record. This README does not interpret them, and the per-image file behind them is not published.
+The console output also reports PSNR between each SPDR source and the bicubic enlargement of its original (mean 41.90 dB), and the mean change in mean absolute correlation from original to SPDR (0.0090). PSNR here measures how similar the two encoder inputs are; it is not a fidelity measurement of any encoded output. The per-image file behind these lines is not published.
 
 ## Files
 
@@ -59,4 +59,14 @@ The script also prints two lines comparing SPDR with the bicubic upscale (PSNR a
 | `environment.txt` | `417984f357b9ea53afa2b36f4deb9697fcd490f3409c641d4bbce42dc3a63b95` |
 | `summarize.py` | Added December 7, 2026; reads the CSV only |
 
-The five archived files are byte-identical to those in the December audit reproduction package. To rerun the experiment, use `python3 01_upscale_baseline.py <path-to-this-repository> <new-output-folder>`. It reads `data/` and writes only to the output folder you give it.
+The five archived files are byte-identical to those in the December audit reproduction package.
+
+## Rerunning
+
+Requirements are Python 3 with NumPy and Pillow (`python3 -m pip install numpy Pillow`). JPEG and WebP support come with the standard Pillow wheels.
+
+```
+python3 01_upscale_baseline.py <path-to-this-repository> <new-empty-folder-outside-the-repository>
+```
+
+The script reads `data/` and writes `01_per_image_bpp.csv` and `01_per_image_spdr_vs_upscale.csv` to the output folder, overwriting files of the same name. **Always use a new, empty folder outside the repository.** Pointing it at this folder would overwrite the archived results. Encoding happens in memory, so no image files are written. Absolute BPP can differ slightly with other libjpeg-turbo or libwebp versions.

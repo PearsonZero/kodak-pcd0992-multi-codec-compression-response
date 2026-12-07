@@ -5,16 +5,19 @@ Added December 2026. This script only reads `data/`. It never encodes, decodes
 to disk, renames or rewrites any historical file, and it writes its report to a
 new output folder that must not already contain files.
 
-What it verifies, for every published file:
-  * the expected population is complete: 24 SPDR sources, 24 original PNGs and
-    24 original records, and 24 encoded outputs plus 24 records in each of the
-    12 codec/quality folders, with no missing or unexpected entries;
-  * SHA-256 and byte size of each file against its record;
-  * image dimensions read from the file itself, against the recorded
-    resolution and pixel count;
-  * BPP, both exactly (bytes * 8 / pixels) and as the historical value rounded
-    to four decimal places;
-  * per-output reference fields (spdr_source_bpp, original_bpp and
+Coverage:
+  * Population: 24 SPDR sources, 24 original PNGs and 24 original records,
+    and 24 encoded outputs plus 24 records in each of the 12 codec/quality
+    folders, with no missing or unexpected entries.
+  * 312 file records (24 originals, 288 encoded outputs): SHA-256, byte size,
+    image dimensions read from the file, recorded pixel count, and BPP both
+    exact (bytes * 8 / pixels) and as the historical value rounded to four
+    decimal places.
+  * 24 SPDR source images: these have no records or recorded hashes in this
+    repository. They are checked for presence and readable dimensions, and
+    their exact BPP is checked against the spdr_source_bpp stored in the 12
+    output records that reference each source.
+  * Per-output reference fields (spdr_source_bpp, original_bpp and
     bpp_reduction_vs_original), recomputed from the source and original files;
   * the per-codec detail files against the per-image records;
   * the 12 SPDR summary means and ranges, using the historical convention
@@ -30,8 +33,10 @@ What it cannot verify:
     reconstructed from the repository. The script reports them as historical
     values and checks only that each reduction is arithmetically consistent
     with the two published means.
-  * The statistical fields (correlations, eigenvalues, PCA, autocorrelation)
-    are not recomputed here.
+    Missing or invalid published baseline values are reported as failures.
+  * Pixel-derived statistics (correlations, channel statistics, eigenvalues,
+    PCA fractions, condition number, spatial autocorrelation) are not
+    recomputed; they are read only where the detail files repeat them.
 
 Exit status is 0 only if every check passes; any missing file, unexpected
 file, mismatch or reused output folder exits with status 1.
@@ -166,8 +171,16 @@ def bpp_exact(nbytes, pixels):
     return nbytes * 8 / pixels
 
 
+def _number(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+
+
+def _positive_number(v):
+    return _number(v) and v > 0
+
+
 def close(a, b, tol):
-    return a is not None and b is not None and abs(a - b) <= tol
+    return _number(a) and _number(b) and abs(a - b) <= tol
 
 
 # ── checks ───────────────────────────────────────────────────────────────
@@ -245,7 +258,7 @@ def check_file_record(img_path, rec, fails, counters):
     exact = bpp_exact(nbytes, w * h)
     if not close(rec.get("bpp"), round(exact, 4), 1e-9):
         fails.add(where, f"bpp {rec.get('bpp')} vs round(exact, 4) = {round(exact, 4)}")
-    counters["files"] += 1
+    counters["record_files"] += 1
     return {"bytes": nbytes, "pixels": w * h, "bpp_exact": exact, "bpp_rounded": rec.get("bpp")}
 
 
@@ -266,7 +279,7 @@ def main():
         return 1
 
     fails = Failures()
-    counters = {"files": 0, "records": 0}
+    counters = {"record_files": 0, "sources": 0, "records": 0}
     check_population(fails)
 
     # sources
@@ -277,7 +290,7 @@ def main():
             with Image.open(p) as im:
                 w, h = im.size
             sources[i] = {"name": p.name, "bpp_exact": bpp_exact(p.stat().st_size, w * h)}
-            counters["files"] += 1
+            counters["sources"] += 1
 
     # originals
     originals = {}
@@ -372,13 +385,22 @@ def main():
                 fails.add(where, f"spdr_bpp_range {s.get('spdr_bpp_range')} vs {rng}")
             if s.get("images") != 24:
                 fails.add(where, f"images {s.get('images')} vs 24")
-            om = s.get("original_mean_bpp")
-            consistent = None
-            if isinstance(om, (int, float)) and om > 0:
+            om, red, orng = s.get("original_mean_bpp"), s.get("mean_bpp_reduction"), s.get("original_bpp_range")
+            consistent = False
+            if not _positive_number(om):
+                fails.add(where, f"original_mean_bpp missing or invalid: {om!r}")
+            elif not _number(red):
+                fails.add(where, f"mean_bpp_reduction missing or invalid: {red!r}")
+            elif not (isinstance(orng, list) and len(orng) == 2 and all(_positive_number(v) for v in orng)
+                      and orng[0] <= om <= orng[1]):
+                fails.add(where, f"original_bpp_range missing, invalid or not containing the mean: {orng!r}")
+            elif not _positive_number(s.get("spdr_mean_bpp")):
+                pass  # already reported as a spdr_mean_bpp mismatch
+            else:
                 implied = (1 - s["spdr_mean_bpp"] / om) * 100
-                consistent = abs(implied - s.get("mean_bpp_reduction", math.nan)) <= 0.01
+                consistent = abs(implied - red) <= 0.01
                 if not consistent:
-                    fails.add(where, f"mean_bpp_reduction {s.get('mean_bpp_reduction')} inconsistent with published means ({implied:.2f})")
+                    fails.add(where, f"mean_bpp_reduction {red} inconsistent with published means ({implied:.2f})")
             summary_rows.append({
                 "codec": codec, "quality": q,
                 "spdr_mean_bpp_published": s.get("spdr_mean_bpp"),
@@ -388,7 +410,7 @@ def main():
                 "reduction_published_ratio_of_means": s.get("mean_bpp_reduction"),
                 "reduction_consistent_with_published_means": consistent,
                 "spdr_mean_bytes": st.mean(r["bytes"] for r in rows),
-                "original_mean_bytes_implied": om * 393216 / 8 if isinstance(om, (int, float)) else None,
+                "original_mean_bytes_implied": om * 393216 / 8 if _positive_number(om) else None,
             })
 
     # report
@@ -397,7 +419,8 @@ def main():
     report = {
         "result": "PASS" if ok else "FAIL",
         "repository_root": str(ROOT),
-        "files_verified": counters["files"],
+        "file_records_verified": counters["record_files"],
+        "spdr_sources_checked": counters["sources"],
         "records_read": counters["records"],
         "failures": fails.items,
         "conditions": summary_rows,
@@ -407,14 +430,15 @@ def main():
     (out / "verification_report.json").write_text(json.dumps(report, indent=2) + "\n")
 
     lines = [f"Multi-Codec record verification: {report['result']}",
-             f"Image files verified: {counters['files']} (expected 336)",
-             f"Records read: {counters['records']} (expected 312)", ""]
+             f"File records verified (hash, bytes, dimensions, BPP): {counters['record_files']} of 312",
+             f"SPDR sources checked (presence, dimensions, reference BPP): {counters['sources']} of 24", ""]
     lines.append(f"{'codec':5} {'Q':>3} {'published':>9} {'hist.mean':>12} {'exact mean':>12} {'orig mean*':>10} {'reduction*':>10}")
+    fmt = lambda v, spec: format(v, spec) if _number(v) else f"{'invalid':>{spec.split('.')[0]}}"
     for r in summary_rows:
-        lines.append(f"{r['codec']:5} {r['quality']:>3} {r['spdr_mean_bpp_published']:>9.4f} "
+        lines.append(f"{r['codec']:5} {r['quality']:>3} {fmt(r['spdr_mean_bpp_published'], '9.4f')} "
                      f"{r['spdr_mean_bpp_historical_convention']:>12.6f} {r['spdr_mean_bpp_exact']:>12.6f} "
-                     f"{r['original_mean_bpp_published_not_reconstructable']:>10.4f} "
-                     f"{r['reduction_published_ratio_of_means']:>9.2f}%")
+                     f"{fmt(r['original_mean_bpp_published_not_reconstructable'], '10.4f')} "
+                     f"{fmt(r['reduction_published_ratio_of_means'], '9.2f')}%")
     lines += ["", "* Historical aggregate baseline; the per-image original-codec encodes were",
               "  deleted after measurement and cannot be reconstructed. The reduction is a",
               "  ratio of the two published means and is checked for consistency only.", ""]
@@ -427,7 +451,7 @@ def main():
     text = "\n".join(lines)
     (out / "verification_report.txt").write_text(text + "\n")
     print(text)
-    if ok and (counters["files"] != 336 or counters["records"] != 312):
+    if ok and (counters["record_files"] != 312 or counters["sources"] != 24 or counters["records"] != 312):
         print("FAIL: population count differs from expected")
         return 1
     return 0 if ok else 1

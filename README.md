@@ -10,7 +10,7 @@
 
 This repository preserves the historical May 2026 measurements. Images, encoded outputs, measurement JSONs, summary files, figures and `scripts/encode_and_measure.py` are unchanged. This README has been corrected, and a non-destructive verification script and a separately archived December 2026 exploratory experiment have been added. See [CORRECTIONS.md](CORRECTIONS.md).
 
-The reported 46–68% figures compare SPDR images at 2560 × 1707 with original images at 768 × 512, per pixel. The SPDR sources had already been encoded once as JPEG; the originals are lossless PNGs. In every condition the SPDR files are 3.5–6.0 times larger in bytes on average. A December 2026 exploratory experiment found that a plain bicubic enlargement of each original to the same size gave population mean BPP within 1.6% of SPDR in all six JPEG and WebP conditions (see [Exploratory experiment](#december-2026-exploratory-experiment-plain-upscale-comparison)). The reported reductions therefore cannot be attributed specifically to SPDR or covariance reshaping. Nominal quality settings are not a common perceptual scale, and no fidelity was measured.
+The reported 46–68% figures compare SPDR images at 2560 × 1707 with original images at 768 × 512, per pixel. The SPDR sources had already been encoded once as JPEG; the originals are lossless PNGs. In every condition the SPDR files are 3.5–6.0 times larger in bytes on average. A December 2026 exploratory experiment found that a plain bicubic enlargement of each original to the same size gave population mean BPP within 1.6% of SPDR in all six JPEG and WebP conditions (see [Exploratory experiment](#december-2026-exploratory-experiment-plain-upscale-comparison)). The reported reductions therefore cannot be attributed specifically to SPDR or covariance reshaping. Nominal quality settings are not a common perceptual scale, and no matched-fidelity or rate–distortion comparison was made.
 
 ---
 
@@ -39,9 +39,15 @@ python3 -m pip install "Pillow>=11.2"
 python3 scripts/verify_records.py
 ```
 
-`verify_records.py` is read-only: it never encodes or rewrites anything in `data/`. It checks that all 336 image files and 312 records are present with nothing missing or extra, and checks every file's SHA-256, byte size and image dimensions against its record. It recomputes BPP both exactly (bytes × 8 / pixels) and with the historical rounding to four decimal places. It then checks each output's reference fields, the per-codec detail files, and the 12 SPDR summary means and ranges. Each run writes a report to a new folder under `verification_output/`, or to a new or empty folder given with `--output`; it refuses to reuse a folder that already contains files. Any missing file, unexpected file or mismatch makes the run fail with exit status 1. Reading AVIF dimensions needs a Pillow build with AVIF support (Pillow 11.2 or later); if it is missing, the AVIF files are reported as failures rather than skipped. JPEG XL dimensions are read from the file header, so no JPEG XL decoder is required.
+`verify_records.py` is read-only: it never encodes or rewrites anything in `data/`. It requires the complete population, with no missing or unexpected files, and checks it at three levels:
 
-The original-codec means and ranges in `data/summary/codec_comparison.json` are historical aggregate values. The encoded originals were deleted after measurement, so the script reports these values and checks only that each published reduction is consistent with the two published means.
+- **312 file records** (24 original PNGs and 288 encoded outputs) are each checked for SHA-256, byte size, image dimensions and pixel count against their records. BPP is checked both exactly (bytes × 8 / pixels) and with the historical rounding to four decimal places.
+- **24 SPDR source images** have no records or recorded hashes in this repository. Each is checked for presence and dimensions, and its BPP is checked against the `spdr_source_bpp` stored in the output records that reference it.
+- **Summary values.** Per-output reference fields, the per-codec detail files and the 12 SPDR summary means and ranges are recomputed. The original-codec means and ranges are historical aggregates that cannot be reconstructed, because the encoded originals were deleted after measurement. They must be present and valid, and each published reduction must be consistent with the two published means.
+
+Pixel-derived statistics (correlations, channel statistics, eigenvalues, PCA fractions, condition number and spatial autocorrelation) are not recomputed.
+
+Each run writes its report to a new folder under `verification_output/`, or to a new or empty folder given with `--output`. Any missing, unexpected, invalid or mismatched value fails the run with exit status 1. AVIF dimensions require a Pillow build with AVIF support (Pillow 11.2 or later). JPEG XL dimensions are read from the file header.
 
 ### Re-running the historical encoding
 
@@ -68,7 +74,7 @@ The original-codec means and ranges in `data/summary/codec_comparison.json` are 
 
 BPP is calculated as `(file_size_bytes × 8) / pixel_count` at each image's own resolution: 768 × 512 for originals and 2560 × 1707 for SPDR images (11.1 times as many pixels). Historical means average per-image BPP values that were first rounded to four decimal places; exact byte-derived means differ by at most 0.00002 BPP (CORRECTIONS.md §3).
 
-The reduction column is 1 − (SPDR mean / original mean). It is not a mean of per-image paired reductions, which cannot be computed because no per-image original-codec records were kept. Quality values are each codec's own setting, not a common perceptual scale, and no fidelity measurement was made. BPP is not file size: on average the SPDR files are 3.5–6.0 times larger in bytes than the corresponding original encodes in every condition (for example, AVIF Q90 averages about 449 kB for SPDR and about 128 kB for the original).
+The reduction column is 1 − (SPDR mean / original mean). It is not a mean of per-image paired reductions, which cannot be computed because no per-image original-codec records were kept. Quality values are each codec's own setting, not a common perceptual scale, and no matched-fidelity or rate–distortion comparison was made. BPP is not file size: on average the SPDR files are 3.5–6.0 times larger in bytes than the corresponding original encodes in every condition (for example, AVIF Q90 averages about 449 kB for SPDR and about 128 kB for the original).
 
 ---
 
@@ -111,7 +117,7 @@ This is a separate exploratory experiment, archived in [`exploratory/2026-12-ups
 | WebP | 75 | 0.3323 | 0.3315 | −0.21% | 19/24 |
 | WebP | 90 | 0.6872 | 0.6763 | −1.60% | 17/24 |
 
-The bicubic means are within 1.60% of SPDR in all six conditions and slightly lower in five. SPDR has the lower BPP for most individual images (111 of 144 image-condition pairs), but the mean of per-image ratios is slightly higher for SPDR in all six conditions. These are 24 images under six related conditions, not 144 independent observations. Lanczos enlargement gave higher BPP than SPDR in all six conditions. The sources have different encoding histories (SPDR from a previously encoded JPEG, the upscales from lossless PNG), fidelity was not matched or measured, and JPEG XL and AVIF were not tested. See the folder's README for full results and limits.
+The bicubic means are within 1.60% of SPDR in all six conditions and slightly lower in five. SPDR has the lower BPP for most individual images (111 of 144 image-condition pairs), but the mean of per-image ratios is slightly higher for SPDR in all six conditions. These are 24 images under six related conditions, not 144 independent observations. Lanczos enlargement gave higher BPP than SPDR in all six conditions. The sources have different encoding histories (SPDR from a previously encoded JPEG, the upscales from lossless PNG), no matched-fidelity or rate–distortion comparison was made, and JPEG XL and AVIF were not tested. See the folder's README for full results and limits.
 
 ---
 

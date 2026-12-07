@@ -20,7 +20,7 @@ In a separate December 2026 run, re-encoding the original PNGs in memory with Pi
 
 BPP is not file size. In every condition the SPDR files average 3.5–6.0 times as many bytes as the corresponding original encodes. For example, at AVIF Q90 the SPDR files average about 449 kB and the original encodes about 128 kB (implied from the published mean).
 
-Quality values (Q60, Q75, Q90) are each codec's own parameter, not a common perceptual scale. No matched-fidelity or matched-bitrate comparison was made.
+Quality values (Q60, Q75, Q90) are each codec's own parameter, not a common perceptual scale. No matched-fidelity, matched-bitrate or rate–distortion comparison was made.
 
 ## 3. Rounding convention (resolves ledger item VI-D03)
 
@@ -34,11 +34,30 @@ In each encoded-output record, `original_bpp` is the BPP of the lossless origina
 
 The original Quick Verification command ran `encode_and_measure.py`, which writes into `data/`. It re-encodes all 288 outputs and overwrites their records, the 24 original records and the summary files. Encoder versions affect the output bytes, so following the instructions would replace the published record with different files.
 
-The instructions now use a new read-only script, `scripts/verify_records.py`. It requires the complete population of 336 image files and 312 records, with no missing or unexpected entries. It checks every SHA-256 hash, byte count, image dimension and stored BPP, along with the per-output reference fields, the detail files, and the SPDR summary means and ranges. It writes its report only to a new or empty folder and exits with status 1 on any failure.
+The instructions now use a new read-only script, `scripts/verify_records.py`. It requires the complete population with no missing or unexpected entries, and checks it at three levels:
 
-The original-codec aggregate values are reported as historical, not verified. The historical script is unchanged and is documented as writing into `data/`.
+- **312 file records** (24 originals and 288 encoded outputs): SHA-256, byte size, dimensions, pixel count, and BPP both exact and historically rounded.
+- **24 SPDR source images**, which have no records or hashes in this repository: presence, dimensions, and BPP against the `spdr_source_bpp` stored in the referencing output records.
+- **Summary values**: reference fields, detail files, and the SPDR summary means and ranges. The original-codec aggregates must be present and valid, and consistent with each published reduction, but they cannot be reconstructed.
 
-On December 7, 2026, `verify_records.py` passed on a fresh clone at `2b428bb`: 336 files and 312 records verified. It failed as intended on temporary copies with a missing file, an unexpected file, a modified image byte, a modified record value, a modified summary mean and a modified detail entry. It also refused to reuse an output folder that already contained files, and refused an output folder inside `data/`. The canonical files were not modified.
+Pixel-derived statistics (correlations, channel statistics, eigenvalues, PCA fractions, condition number, spatial autocorrelation) are not recomputed. The script writes its report only to a new or empty folder and exits with status 1 on any missing, invalid or mismatched value. The historical script is unchanged and is documented as writing into `data/`.
+
+On December 7, 2026, `verify_records.py` passed on the canonical files: 312 of 312 file records verified and 24 of 24 sources checked. It failed as intended on temporary copies for these cases:
+
+- a missing output
+- a missing source
+- an unexpected file
+- a modified image byte
+- a modified record value
+- a modified summary mean
+- a modified detail entry
+- a missing, null, zero or non-numeric original mean
+- a missing or inconsistent reduction
+- an invalid original range
+- a reused output folder
+- an output folder inside `data/`
+
+The canonical files were not modified.
 
 ## 6. "Architectural Independence" and the conceptual figure
 
@@ -57,7 +76,7 @@ For JPEG and WebP at Q60, Q75 and Q90, each original PNG was enlarged to its SPD
 
 The 144 pairs come from 24 images under six related conditions. They are not independent observations, and no significance test is implied.
 
-Limitations: the sources have different encoding histories (SPDR from a previously encoded JPEG, the enlargements from lossless PNG). Fidelity was not matched or measured. JPEG XL and AVIF were not tested, because their encoders were unavailable. This is a single exploratory run, and results depend on the resampling method and library versions.
+Limitations: the sources have different encoding histories (SPDR from a previously encoded JPEG, the enlargements from lossless PNG). No matched-fidelity or rate–distortion comparison was made. JPEG XL and AVIF were not tested, because their encoders were unavailable. This is a single exploratory run, and results depend on the resampling method and library versions. The archived console output also reports PSNR between each SPDR source and the bicubic enlargement of its original. This measures how similar the two encoder inputs are; it is not a fidelity measurement of any encoded output.
 
 The experiment supports §1: most of the historical per-pixel difference also appears when the original is simply enlarged to the same size.
 
