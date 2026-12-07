@@ -1,0 +1,13 @@
+Python 3.13.18
+numpy 2.5.3
+Pillow 13.0.0
+libjpeg-turbo 3.2.0
+libwebp 1.6.0
+Linux 6.18.44-fc-v1252 x86_64
+bt601-decorrelation-gap commit 43b76ed
+directional-perturbation-compression-response commit 054dc3f
+geometry-of-misalignment commit c4f259c
+multi-codec-compression-response commit 2b428bb
+orthogonal-constraint commit 4bb8bb9
+spdr-verification-suite commit cef57f5
+statistical-characterization commit 683e26f

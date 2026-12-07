@@ -1,0 +1,6 @@
+published jpeg q60 1.2132 0.6565 45.89
+published jpeg q75 1.6011 0.8331 47.97
+published jpeg q90 2.799 1.3997 49.99
+published webp q60 0.8237 0.2772 66.34
+published webp q75 0.9984 0.3322 66.72
+published webp q90 2.0103 0.6873 65.81
