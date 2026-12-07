@@ -46,7 +46,7 @@ The 144 pairs come from 24 images measured in six related conditions. They are n
 - **The upscale method matters.** Bicubic and Lanczos give different results.
 - **This is one exploratory run.** Absolute BPP can shift slightly with other library versions.
 
-The console output also reports PSNR between each SPDR source and the bicubic enlargement of its original (mean 41.90 dB), and the mean change in mean absolute correlation from original to SPDR (0.0090). PSNR here measures how similar the two encoder inputs are; it is not a fidelity measurement of any encoded output. The per-image file behind these lines is not published.
+The console output also reports PSNR between each SPDR source and the bicubic enlargement of its original (mean 41.90 dB), and the mean absolute change in mean absolute correlation from original to SPDR (0.0090). PSNR here measures how similar the two encoder inputs are; it is not a fidelity measurement of any encoded output. The per-image file behind these lines is not published.
 
 ## Files
 
